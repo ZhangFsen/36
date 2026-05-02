@@ -1,0 +1,8 @@
+本版本已将 assets/index.html 内的前端脚本转为 ES5，并加入旧版 Android WebView 兼容 polyfill。
+
+主要处理：
+1. let/const、箭头函数、模板字符串、async/await 等现代 JS 已转为 ES5。
+2. 补充 Promise、NodeList.forEach、closest、matches、remove、startsWith、includes、padStart、scrollTo({top}) 等旧 WebView 兼容。
+3. MainActivity 增加 WebViewJS 控制台日志，便于在旧手机 Logcat 中定位 JS 报错。
+
+注意：当前 app/build.gradle 的 minSdk 为 23，因此源码层面支持 Android 6.0 及以上能安装的设备。更低版本需要另行降低 minSdk 并测试原生权限/通知/悬浮窗逻辑。
